@@ -1,7 +1,7 @@
 # sigsegv-mvm's Optimize-Only package: server performance mods without gameplay
 # features. Its convars come from sigsegv_convars.cfg in this directory. The
 # release is global so the final stage can record it in a label.
-ARG SIGSEGV_RELEASE=sv_parallel_sendsnapshot_fix
+ARG SIGSEGV_RELEASE=nov2026
 
 FROM ubuntu:22.04 AS sigsegv-download
 RUN export DEBIAN_FRONTEND=noninteractive \
@@ -18,7 +18,7 @@ RUN mkdir -p "${PLUGIN_INSTALL_DIR}"
 ARG SIGSEGV_RELEASE
 ARG SIGSEGV_FILE_NAME=package-linux-optimize-only.zip
 ARG SIGSEGV_URL=https://github.com/potato-tf/sigsegv-mvm/releases/download/${SIGSEGV_RELEASE}/${SIGSEGV_FILE_NAME}
-ARG SIGSEGV_CHECKSUM=97c37e1a54252ecb6d4120645b87e1aa8327554ed8f7d8027a31d68ae3459a4b
+ARG SIGSEGV_CHECKSUM=9713e12b72a0cc470981ae648cdfb0a6be62566c8c7b790a1518dd2b82113155
 ADD --checksum=sha256:${SIGSEGV_CHECKSUM} ${SIGSEGV_URL} .
 # Keep only the TF2 builds of the extension (32-bit and x64), and replace the
 # package's convars file with the Summon one.

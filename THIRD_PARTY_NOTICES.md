@@ -314,9 +314,9 @@ do not contain it.
 
 ### sigsegv-mvm (Optimize-Only package)
 
-- Version: release sv_parallel_sendsnapshot_fix, built from commit
-  a2553414c8839bee0864b53524fcadec6d4a89c7
+- Version: release nov2026, built from commit
+  ec8cc53798ff3bc61df539ca5d2b795d760238be
 - License: BSD-2-Clause (`licenses/sigsegv-mvm.txt`)
-- Source: https://github.com/potato-tf/sigsegv-mvm/tree/a2553414c8839bee0864b53524fcadec6d4a89c7
+- Source: https://github.com/potato-tf/sigsegv-mvm/tree/ec8cc53798ff3bc61df539ca5d2b795d760238be
 - Bundled: udis86, BSD-2-Clause (`licenses/udis86.txt`), source
   https://github.com/canihavesomecoffee/udis86/tree/5336633af70f3917760a6d441ff02d93477b0c86
