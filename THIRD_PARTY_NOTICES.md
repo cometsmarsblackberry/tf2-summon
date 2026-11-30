@@ -78,9 +78,9 @@ terms in `/usr/share/doc/<package>/copyright`.
 
 ### TF2 Competitive Fixes
 
-- Version: v1.18.1
+- Version: v1.18.2
 - License: GPL-3.0 (`licenses/GPL-3.0.txt`)
-- Source: https://github.com/ldesgoui/tf2-comp-fixes/tree/v1.18.1; also
+- Source: https://github.com/ldesgoui/tf2-comp-fixes/tree/v1.18.2; also
   installed in `tf/addons/sourcemod/scripting/`
 
 ### SM-neocurl-ext
