@@ -170,6 +170,8 @@ fi
   test ! -e /home/tf2/server/tf/addons/sourcemod/plugins/waitforstv.smx
   test -f /home/tf2/server/tf/addons/sourcemod/plugins/mge.smx
   test -f /home/tf2/server/tf/addons/sourcemod/plugins/mge_config_downloader.smx
+  test -f /home/tf2/server/tf/addons/sourcemod/plugins/mge_logs.smx
+  test -f /home/tf2/server/tf/addons/sourcemod/translations/mge_logs.phrases.txt
   test -f /home/tf2/server/tf/addons/sourcemod/plugins/disabled/nextmap.smx
   test -f /home/tf2/server/tf/addons/sourcemod/plugins/disabled/config_checker.smx
   test -f /home/tf2/server/tf/addons/sourcemod/plugins/disabled/rglupdater.smx
@@ -287,6 +289,10 @@ plugin_output="$("${rcon[@]}" 'sm plugins list')"
 grep -Fqi 'Summon' <<<"${plugin_output}"
 grep -Fqi 'Map Downloader' <<<"${plugin_output}"
 grep -Fq 'MGE Config Auto-Downloader' <<<"${plugin_output}"
+# MGE Logs is built with tf2-summon's patches.
+grep -Fq '"MGE Logs" (0.6-summon2)' <<<"${plugin_output}"
+grep -Fq '"mge_logs_enabled" = "1"' <<<"$("${rcon[@]}" 'mge_logs_enabled')"
+grep -Fq '"mge_logs_upload" = "1"' <<<"$("${rcon[@]}" 'mge_logs_upload')"
 # StAC's bundled native dependencies are only available on 32-bit servers.
 if [ "${server_arch}" = i386 ]; then
   grep -Eq '^ *[0-9]+ "[^"]*StAC' <<<"${plugin_output}"

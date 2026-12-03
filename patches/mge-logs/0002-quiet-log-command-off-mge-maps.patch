@@ -1,0 +1,41 @@
+diff --git a/scripting/mge_logs.sp b/scripting/mge_logs.sp
+index 4505819fe7d6..c5ea14923eff 100644
+--- a/scripting/mge_logs.sp
++++ b/scripting/mge_logs.sp
+@@ -7,7 +7,7 @@
+ #include <ripext>
+ #include <morecolors>
+ 
+-#define PLUGIN_VERSION "0.6-summon1"
++#define PLUGIN_VERSION "0.6-summon2"
+ 
+ #define MAX_ARENAS 64
+ #define MAX_SESSION_PLAYERS 4
+@@ -1354,9 +1354,17 @@ public void Upload_RetryComplete(HTTPResponse response, DataPack pack, const cha
+ 	delete pack;
+ }
+ 
++// On a map without MGE arenas there are no duel logs, and !log belongs to other
++// log plugins such as logs.tf's, so the log commands stay silent there.
++bool MapHasArenas()
++{
++	return GetFeatureStatus(FeatureType_Native, "MGE_GetArenaCount") == FeatureStatus_Available
++		&& MGE_GetArenaCount() > 0;
++}
++
+ public Action Cmd_ShowLog(int client, int args)
+ {
+-	if (client == 0) {
++	if (client == 0 || !MapHasArenas()) {
+ 		return Plugin_Handled;
+ 	}
+ 
+@@ -1371,7 +1379,7 @@ bool IsLogChatTrigger(const char[] text)
+ 
+ public Action Listener_Say(int client, const char[] command, int argc)
+ {
+-	if (client == 0) {
++	if (client == 0 || !MapHasArenas()) {
+ 		return Plugin_Continue;
+ 	}
+ 

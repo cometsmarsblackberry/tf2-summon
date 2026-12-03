@@ -58,6 +58,9 @@ Arguments after the image name are passed to SRCDS and replace the default
 | `SUMMON_START_MAP` | empty | Map to download and start on. Unavailable maps fall back to `cp_badlands` |
 | `DEMOS_TF_APIKEY` | empty | demos.tf API key |
 | `LOGS_TF_APIKEY` | empty | logs.tf API key |
+| `MGE_LOGS_ENABLED` | `1` | Set to `0` to stop MGE Logs from recording MGE duels |
+| `MGE_LOGS_UPLOAD_URL` | empty | Upload endpoint of an MGE duel log site, such as [summon-logs](https://github.com/cometsmarsblackberry/summon-logs) |
+| `MGE_LOGS_APIKEY` | empty | Upload key for that site. Until it is set, MGE Logs keeps finished duels and uploads them later |
 | `MOTD_URL` | empty | URL for the MOTD. Also enables a text MOTD naming the URL's host |
 | `SM_ADMINS` | empty | Comma-separated Steam IDs granted SourceMod root access |
 | `ENABLE_FAKE_IP` | `0` | Set to `1` to enable Steam Datagram Relay FakeIP |

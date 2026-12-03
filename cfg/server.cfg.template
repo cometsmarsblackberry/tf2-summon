@@ -40,5 +40,12 @@ logstf_apikey "${LOGS_TF_APIKEY}"
 sm_demostf_apikey "${DEMOS_TF_APIKEY}"
 recordstv_path "demos"
 
+// MGE duel logs. MGE_LOGS_ENABLED 0 stops recording duels. With an empty key,
+// MGE Logs keeps each finished duel and uploads it once a key is set.
+mge_logs_enabled "${MGE_LOGS_ENABLED}"
+mge_logs_upload 1
+mge_logs_upload_url "${MGE_LOGS_UPLOAD_URL}"
+mge_logs_apikey "${MGE_LOGS_APIKEY}"
+
 motdfile "${MOTD}"
 motdfile_text "${MOTD_TEXT}"
