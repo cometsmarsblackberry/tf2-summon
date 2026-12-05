@@ -1,0 +1,142 @@
+diff --git a/scripting/mge_logs.sp b/scripting/mge_logs.sp
+index c5ea14923eff..57b1670754c9 100644
+--- a/scripting/mge_logs.sp
++++ b/scripting/mge_logs.sp
+@@ -7,7 +7,7 @@
+ #include <ripext>
+ #include <morecolors>
+ 
+-#define PLUGIN_VERSION "0.6-summon2"
++#define PLUGIN_VERSION "0.6-summon3"
+ 
+ #define MAX_ARENAS 64
+ #define MAX_SESSION_PLAYERS 4
+@@ -76,6 +76,10 @@ int g_iSessionBluScore[MAX_ARENAS];
+ 
+ char g_sLastLogUrl[MAXPLAYERS + 1][MAX_LAST_LOG_URL_LEN];
+ 
++// Class in the player's last "changed role to" line, so that a class change during a
++// duel gets its own line (see SyncLoggedClass). 0 = none written yet.
++int g_iLoggedClass[MAXPLAYERS + 1];
++
+ static char s_UploadLogBuf[MAX_UPLOAD_LOG_SIZE];
+ 
+ public APLRes AskPluginLoad2(Handle myself, bool late, char[] error, int err_max)
+@@ -115,6 +119,9 @@ public void OnPluginStart()
+ 	RegConsoleCmd("sm_log", Cmd_ShowLog);
+ 	AddCommandListener(Listener_Say, "say");
+ 	AddCommandListener(Listener_Say, "say_team");
++	AddCommandListener(Listener_JoinClass, "joinclass");
++	AddCommandListener(Listener_JoinClass, "join_class");
++	HookEvent("player_spawn", Event_PlayerSpawn);
+ 
+ 	g_bMGEAvailable = LibraryExists("mge");
+ 	g_hSteamToArena = new StringMap();
+@@ -173,6 +180,7 @@ public void OnClientPutInServer(int client)
+ public void OnClientDisconnected(int client)
+ {
+ 	g_sLastLogUrl[client][0] = '\0';
++	g_iLoggedClass[client] = 0;
+ }
+ 
+ public void OnUploadConVarChanged(ConVar convar, const char[] oldValue, const char[] newValue)
+@@ -545,8 +553,26 @@ public void MGE_OnArenaScoreChange(int arena_index, int red_score, int blu_score
+ 		return;
+ 	}
+ 
++	// Scores MGEMod resets after the match ended are not part of this match.
++	if (g_bSessionPendingFlush[arena_index]) {
++		return;
++	}
++
++	if (red_score == g_iSessionRedScore[arena_index] && blu_score == g_iSessionBluScore[arena_index]) {
++		return;
++	}
++
+ 	g_iSessionRedScore[arena_index] = red_score;
+ 	g_iSessionBluScore[arena_index] = blu_score;
++
++	// When a player changes class during a fight, MGEMod changes the class and then
++	// gives their opponent a point. Logging any class change first puts it right
++	// before the score change it caused.
++	SyncArenaClasses(arena_index);
++
++	AppendMetaLine(arena_index,
++		"World triggered \"mge_score_change\" (red_score \"%d\") (blu_score \"%d\")",
++		red_score, blu_score);
+ }
+ 
+ public void MGE_OnPlayerArenaRemoved(int client, int arena_index)
+@@ -897,6 +923,72 @@ void WriteChangedRoleLine(int arena, int client, const char[] steamid)
+ 	AppendMetaLine(arena,
+ 		"\"%s<%d><%s><%s>\" changed role to \"%s\"",
+ 		name, uid, steamid, team, g_sClassNames[classIdx]);
++	g_iLoggedClass[client] = classIdx;
++}
++
++// MGEMod changes a player's class itself when they pick one during a duel, so the
++// game never writes its own "changed role to" line for it. Write one whenever the
++// class of a player in a duel differs from the one in their last line.
++void SyncLoggedClass(int client, int onlyArena = 0)
++{
++	if (!IsClientInGame(client) || IsFakeClient(client) || g_hSteamToArena == null) {
++		return;
++	}
++
++	char steamid[MAX_STEAMID_LEN];
++	if (!GetClientAuthId(client, AuthId_Steam3, steamid, sizeof(steamid))) {
++		return;
++	}
++
++	int arena;
++	if (!g_hSteamToArena.GetValue(steamid, arena) || (onlyArena != 0 && arena != onlyArena)) {
++		return;
++	}
++
++	if (!IsValidArenaIndex(arena) || !g_bSessionActive[arena] || g_bSessionPendingFlush[arena]) {
++		return;
++	}
++
++	int classIdx = view_as<int>(TF2_GetPlayerClass(client));
++	if (classIdx <= 0 || classIdx >= sizeof(g_sClassNames) || classIdx == g_iLoggedClass[client]) {
++		return;
++	}
++
++	WriteChangedRoleLine(arena, client, steamid);
++}
++
++void SyncArenaClasses(int arena)
++{
++	for (int client = 1; client <= MaxClients; client++) {
++		SyncLoggedClass(client, arena);
++	}
++}
++
++// The class menu sends joinclass. MGEMod handles it in the same frame, so the new
++// class is in place by the next one.
++public Action Listener_JoinClass(int client, const char[] command, int argc)
++{
++	if (client > 0 && IsClientInGame(client)) {
++		RequestFrame(Frame_SyncLoggedClass, GetClientUserId(client));
++	}
++	return Plugin_Continue;
++}
++
++public void Frame_SyncLoggedClass(int userid)
++{
++	int client = GetClientOfUserId(userid);
++	if (client > 0) {
++		SyncLoggedClass(client);
++	}
++}
++
++// Catches a class change that only takes effect when the player respawns.
++public void Event_PlayerSpawn(Event event, const char[] name, bool dontBroadcast)
++{
++	int client = GetClientOfUserId(event.GetInt("userid"));
++	if (client > 0) {
++		SyncLoggedClass(client);
++	}
+ }
+ 
+ void AppendLogLine(int arena, const char[] message)

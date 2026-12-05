@@ -1,7 +1,8 @@
 # MGE Logs writes one log per MGE duel and uploads it to an MGE log site. It is
 # built from source with the patches in patches/mge-logs/. They tell the Summon
-# plugin about each upload, so the reservation page can list the duels, and
-# keep the !log command quiet on maps without MGE arenas.
+# plugin about each upload, so the reservation page can list the duels, keep
+# the !log command quiet on maps without MGE arenas, and log class changes and
+# score changes during a duel.
 FROM ubuntu:22.04 AS mge-logs-source
 SHELL ["/bin/bash", "-c"]
 RUN export DEBIAN_FRONTEND=noninteractive \

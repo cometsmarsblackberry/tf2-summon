@@ -304,8 +304,8 @@ terms in `/usr/share/doc/<package>/copyright`.
 
 - Version: v0.6 (commit b70955d27be8a8b0fa46b9da9ea5187b54bb4504), with the
   patches in `patches/mge-logs/` of the tf2-summon repository, which add the
-  `MGELogs_OnLogUploaded` forward and keep the `!log` command quiet on maps
-  without MGE arenas
+  `MGELogs_OnLogUploaded` forward, keep the `!log` command quiet on maps
+  without MGE arenas, and log class changes and score changes during a duel
 - License: MIT (`licenses/mge-logs.txt`)
 - Source: https://github.com/mgetf/mge-logs/tree/b70955d27be8a8b0fa46b9da9ea5187b54bb4504;
   the patched `mge_logs.sp` and `mge_logs.inc` are also installed in
