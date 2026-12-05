@@ -5,6 +5,8 @@ RUN export DEBIAN_FRONTEND=noninteractive \
   && export TZ=Etc/UTC \
   && apt-get -y update \
   && apt-get install -y --no-install-recommends --no-install-suggests \
+  ca-certificates \
+  curl \
   unzip \
   && rm -rf /var/lib/apt/lists/*
 
@@ -65,14 +67,27 @@ ARG ETF2L_CONFIGS_CHECKSUM=64ed692a712e4b9234e322bc1e93d18ae8db30245f75299709041
 ADD --checksum=sha256:${ETF2L_CONFIGS_CHECKSUM} ${ETF2L_CONFIGS_URL} .
 RUN unzip -q "${ETF2L_CONFIGS_FILE_NAME}" -d "${PLUGIN_INSTALL_DIR}/cfg/"
 
-# FBTF Configs
+# FBTF Configs (optional)
+# fbtf.tf is the only place these configs are published, and it is sometimes
+# offline. When no copy matching the checksum can be downloaded, the image is
+# built without them: the server reports its configs to Summon, so FBTF only
+# drops out of the config list until a later build. A downloaded copy that
+# matches the checksum but cannot be installed still fails the build.
 ARG FBTF_CONFIGS_VERSION=25
 ARG FBTF_CONFIGS_FILE_NAME=fbtf_cfg_s${FBTF_CONFIGS_VERSION}.zip
 ARG FBTF_CONFIGS_URL=https://fbtf.tf/uploads/cfgs/${FBTF_CONFIGS_FILE_NAME}
 ARG FBTF_CONFIGS_CHECKSUM=a0e637085defbd186800f069a65cc70a147eebd7672cdec493ffc94804dd5d28
-ADD --checksum=sha256:${FBTF_CONFIGS_CHECKSUM} ${FBTF_CONFIGS_URL} .
-RUN unzip -q "${FBTF_CONFIGS_FILE_NAME}" \
-  && cp fbtf_cfg/* "${PLUGIN_INSTALL_DIR}/cfg/"
+RUN if ! curl --fail --silent --show-error --location \
+      --connect-timeout 15 --max-time 120 \
+      --retry 3 --retry-all-errors --retry-delay 5 \
+      --output "${FBTF_CONFIGS_FILE_NAME}" "${FBTF_CONFIGS_URL}"; then \
+    echo "WARNING: could not download ${FBTF_CONFIGS_URL}; building without the FBTF configs" >&2; \
+  elif ! echo "${FBTF_CONFIGS_CHECKSUM}  ${FBTF_CONFIGS_FILE_NAME}" | sha256sum --check --strict --quiet -; then \
+    echo "WARNING: ${FBTF_CONFIGS_URL} does not match FBTF_CONFIGS_CHECKSUM; building without the FBTF configs" >&2; \
+  else \
+    unzip -q "${FBTF_CONFIGS_FILE_NAME}" \
+    && cp fbtf_cfg/* "${PLUGIN_INSTALL_DIR}/cfg/"; \
+  fi
 
 # RGL Configs + Plugins (all plugins disabled)
 # demo_check_no_discord fails to load without its phrases file, and p4sstime

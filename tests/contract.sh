@@ -150,7 +150,12 @@ fi
   test ! -e /home/tf2/server/tf/cfg/rgl_6s_koth_match.cfg
   test ! -e /home/tf2/server/tf/cfg/rgl_mm_5cp_cup.cfg
   test -f /home/tf2/server/tf/cfg/etf2l_6v6_5cp.cfg
-  test -f /home/tf2/server/tf/cfg/fbtf_6v6_5cp.cfg
+  # The image is built without the FBTF configs when fbtf.tf is unreachable.
+  if compgen -G "/home/tf2/server/tf/cfg/fbtf_*.cfg" >/dev/null; then
+    test -f /home/tf2/server/tf/cfg/fbtf_6v6_5cp.cfg
+  else
+    echo "::warning::The image has no FBTF configs. The FBTF step of the image build log says why."
+  fi
   test -f /home/tf2/server/tf/cfg/ozfortress_6v6_5cp.cfg
   test ! -e /home/tf2/server/tf/cfg/ozfortress_sc.cfg
   test -f /home/tf2/server/tf/cfg/ultitrio_match.cfg
