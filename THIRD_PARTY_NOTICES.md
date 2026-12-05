@@ -99,17 +99,17 @@ terms in `/usr/share/doc/<package>/copyright`.
 
 ### StAC
 
-- Version: v6.3.13
+- Version: v6.4.0
 - License: GPL-3.0 (`licenses/GPL-3.0.txt`)
-- Source: https://github.com/sapphonie/StAC-tf2/tree/v6.3.13; also installed
+- Source: https://github.com/sapphonie/StAC-tf2/tree/v6.4.0; also installed
   in `tf/addons/sourcemod/scripting/`
 
 ### SourceTV Manager
 
-- Version: v1.3-beta2, installed in place of the copy in StAC's release
+- Version: v1.3-beta2, the copy in StAC's release
 - License: GPL-3.0 (`licenses/GPL-3.0.txt`)
 - Source: https://github.com/peace-maker/sourcetvmanager/tree/v1.3-beta2
-- Bundled in `sourcetvmanager.ext.2.tf2.so`:
+- Bundled in the 32-bit and 64-bit `sourcetvmanager.ext.2.tf2.so`:
   - SafetyHook, commit 8c6692c85a6c41f5d89f744da57b5ba43515b4ec: BSL-1.0
     (`licenses/BSL-1.0.txt`), source
     https://github.com/alliedmodders/safetyhook/tree/8c6692c85a6c41f5d89f744da57b5ba43515b4ec
@@ -132,9 +132,9 @@ terms in `/usr/share/doc/<package>/copyright`.
 
 ### SteamWorks
 
-- Version: 1.2.3c
+- Version: 1.2.167
 - License: GPL-3.0 (`licenses/GPL-3.0.txt`)
-- Source: https://github.com/KyleSanderson/SteamWorks/tree/1.2.3c
+- Source: https://github.com/alliedmodders/SM-SteamWorks/tree/v1.2.167
 
 ### Reloadmap
 

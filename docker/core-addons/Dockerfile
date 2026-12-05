@@ -31,25 +31,11 @@ RUN unzip -q -o "${NEOCURL_FILE_NAME}" -d "${PLUGIN_INSTALL_DIR}/addons/sourcemo
 
 # STAC Anti-Cheat
 ARG STAC_FILE_NAME=stac.zip
-ARG STAC_VERSION=v6.3.13
+ARG STAC_VERSION=v6.4.0
 ARG STAC_URL=https://github.com/sapphonie/StAC-tf2/releases/download/${STAC_VERSION}/${STAC_FILE_NAME}
-ARG STAC_CHECKSUM=2bcbd1930439cf1924242808b443a7f2618242c3612623fc2e6222b3365ad313
+ARG STAC_CHECKSUM=470752bd23d3df010eabd7bc4783ebc3c2dac02969e748ef5cbe65e1f911c7b5
 ADD --checksum=sha256:${STAC_CHECKSUM} ${STAC_URL} .
 RUN unzip -q -o "${STAC_FILE_NAME}" -d "${PLUGIN_INSTALL_DIR}/addons/sourcemod/"
-
-# SourceTV Manager, replacing the older copy in StAC's release. Since TF2 build
-# 11267535 the 32-bit engine is position-independent code, and the older copy's
-# gamedata finds the demo recorder at the wrong place, so srcds crashes when
-# StAC unloads. Only the 32-bit TF2 extension and its gamedata are installed,
-# as StAC's release ships them.
-ARG SOURCETVMANAGER_VERSION=v1.3-beta2
-ARG SOURCETVMANAGER_FILE_NAME=sourcetvmanager-sm1.12-linux-${SOURCETVMANAGER_VERSION}.tar.gz
-ARG SOURCETVMANAGER_URL=https://github.com/peace-maker/sourcetvmanager/releases/download/${SOURCETVMANAGER_VERSION}/${SOURCETVMANAGER_FILE_NAME}
-ARG SOURCETVMANAGER_CHECKSUM=17c4e83c2d5d8866c323814b7d8d48f94a697b806feff32ad5741cb24270dd8c
-ADD --checksum=sha256:${SOURCETVMANAGER_CHECKSUM} ${SOURCETVMANAGER_URL} .
-RUN tar xzf "${SOURCETVMANAGER_FILE_NAME}" -C "${PLUGIN_INSTALL_DIR}/" \
-      addons/sourcemod/extensions/sourcetvmanager.ext.2.tf2.so \
-      addons/sourcemod/gamedata/sourcetvmanager.games.txt
 
 # sm-ripext (REST in Pawn Extension)
 ARG RIPEXT_FILE_NAME=sm-ripext-1.3.2-linux.zip
@@ -59,11 +45,12 @@ ARG RIPEXT_CHECKSUM=c3afa6173b2d5210110e139b00cfb03f04c5615f44840d83be46aa60fc49
 ADD --checksum=sha256:${RIPEXT_CHECKSUM} ${RIPEXT_URL} .
 RUN unzip -q -o "${RIPEXT_FILE_NAME}" -d "${PLUGIN_INSTALL_DIR}/"
 
-# SteamWorks extension
-ARG STEAMWORKS_VERSION=1.2.3c
-ARG STEAMWORKS_FILE_NAME=package-lin.tgz
-ARG STEAMWORKS_URL=https://github.com/KyleSanderson/SteamWorks/releases/download/${STEAMWORKS_VERSION}/${STEAMWORKS_FILE_NAME}
-ARG STEAMWORKS_CHECKSUM=6679e6dfd19d4c78a71d224ff3f7d72d9becbc256082ed4bce85cbaa1e012713
+# SteamWorks extension, used by StAC and logstf. StAC's release ships the same
+# build; this pin keeps it independent of StAC.
+ARG STEAMWORKS_VERSION=1.2.167
+ARG STEAMWORKS_FILE_NAME=SteamWorks-${STEAMWORKS_VERSION}-sm1.12-linux.tar.gz
+ARG STEAMWORKS_URL=https://github.com/alliedmodders/SM-SteamWorks/releases/download/v${STEAMWORKS_VERSION}/${STEAMWORKS_FILE_NAME}
+ARG STEAMWORKS_CHECKSUM=af5d01b170b866f9e377d3739bded46138044cc54fb7c381ba77d34e07bb783c
 ADD --checksum=sha256:${STEAMWORKS_CHECKSUM} ${STEAMWORKS_URL} .
 RUN tar xzf "${STEAMWORKS_FILE_NAME}" -C "${PLUGIN_INSTALL_DIR}/"
 
