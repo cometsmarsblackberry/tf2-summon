@@ -1,30 +1,20 @@
 # MGE Logs writes one log per MGE duel and uploads it to an MGE log site. It is
-# built from source with the patches in patches/mge-logs/. They tell the Summon
-# plugin about each upload, so the reservation page can list the duels, keep
-# the !log command quiet on maps without MGE arenas, and log class changes and
-# score changes during a duel.
+# built from source from a fork of mgetf/mge-logs (tag v0.6-summon4). The fork
+# tells the Summon plugin about each upload, so the reservation page can list
+# the duels, keeps the !log command quiet on maps without MGE arenas, logs class
+# changes and score changes during a duel, and keeps one log per duel across
+# the rounds of a 2v2 duel.
 FROM ubuntu:22.04 AS mge-logs-source
-SHELL ["/bin/bash", "-c"]
-RUN export DEBIAN_FRONTEND=noninteractive \
-  && apt-get -y update \
-  && apt-get install -y --no-install-recommends --no-install-suggests patch \
-  && rm -rf /var/lib/apt/lists/*
-
 WORKDIR /mge-logs
-ARG MGE_LOGS_COMMIT=b70955d27be8a8b0fa46b9da9ea5187b54bb4504
-ARG MGE_LOGS_CHECKSUM=5214ad1bce6936a025ca37df01e96055cb63e4abdb2e4e5f8c792df45e00c991
-ADD --checksum=sha256:${MGE_LOGS_CHECKSUM} https://github.com/mgetf/mge-logs/archive/${MGE_LOGS_COMMIT}.tar.gz /tmp/mge-logs.tar.gz
-COPY patches/mge-logs/ /tmp/mge-logs-patches/
-RUN set -Eeuo pipefail; \
-    tar -xzf /tmp/mge-logs.tar.gz --strip-components=1; \
-    for patch_file in /tmp/mge-logs-patches/*.patch; do \
-      patch -p1 --forward < "${patch_file}"; \
-    done
+ARG MGE_LOGS_COMMIT=702dd95125c96bbe107f7b0b611edafaecfc35c3
+ARG MGE_LOGS_CHECKSUM=1d6d77cb12109288db5876cbd4883e9b71816d3af599e38e6774c474ed630ab1
+ADD --checksum=sha256:${MGE_LOGS_CHECKSUM} https://github.com/cometsmarsblackberry/mge-logs/archive/${MGE_LOGS_COMMIT}.tar.gz /tmp/mge-logs.tar.gz
+RUN tar -xzf /tmp/mge-logs.tar.gz --strip-components=1
 
 
 # Compile the Summon and Map Downloader plugins from the summon repository's
 # plugin sources (the summon-plugin build context, pinned in docker-bake.hcl),
-# and MGE Logs from the patched source above, with the SourceMod compiler and
+# and MGE Logs from the source above, with the SourceMod compiler and
 # includes installed in the image.
 FROM tf2-summon-competitive-assets AS summon-plugins
 

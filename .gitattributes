@@ -3,5 +3,3 @@ cfg/*.cfg -whitespace
 cfg/**/*.cfg -whitespace
 # Upstream license texts are kept verbatim.
 licenses/*.txt -whitespace
-# Unified diffs preserve whitespace in context lines.
-patches/mge-logs/*.patch -whitespace

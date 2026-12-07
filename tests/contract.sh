@@ -294,8 +294,8 @@ plugin_output="$("${rcon[@]}" 'sm plugins list')"
 grep -Fqi 'Summon' <<<"${plugin_output}"
 grep -Fqi 'Map Downloader' <<<"${plugin_output}"
 grep -Fq 'MGE Config Auto-Downloader' <<<"${plugin_output}"
-# MGE Logs is built with tf2-summon's patches.
-grep -Fq '"MGE Logs" (0.6-summon3)' <<<"${plugin_output}"
+# MGE Logs is built from the fork pinned in the Dockerfile.
+grep -Fq '"MGE Logs" (0.6-summon4)' <<<"${plugin_output}"
 grep -Fq '"mge_logs_enabled" = "1"' <<<"$("${rcon[@]}" 'mge_logs_enabled')"
 grep -Fq '"mge_logs_upload" = "1"' <<<"$("${rcon[@]}" 'mge_logs_upload')"
 # StAC's bundled native dependencies are only available on 32-bit servers.
