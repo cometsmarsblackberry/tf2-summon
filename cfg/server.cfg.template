@@ -16,6 +16,10 @@ sv_minupdaterate 66
 sv_maxupdaterate 66
 sv_mincmdrate 66
 sv_maxcmdrate 66
+// Pace split snapshots at the maximum rate. At the default of 80000 bytes/s,
+// the queued pieces of a large snapshot make the server skip the next updates,
+// which players see as choke when many players are in view.
+net_splitpacket_maxrate 1048576
 
 // Download URL
 sv_downloadurl "${DOWNLOAD_URL}"
