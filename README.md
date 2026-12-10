@@ -42,7 +42,9 @@ container is meant to be disposable and declares no volumes.
 Arguments after the image name are passed to SRCDS and replace the default
 `+sv_pure 1 +map cp_badlands +maxplayers 24`. If you pass arguments, include
 `+sv_pure` yourself, or the server runs at `sv_pure 0`. For Mann vs. Machine
-maps pass `+maxplayers 32`: with fewer slots TF2 quits when one loads.
+maps pass `+maxplayers 32`: with fewer slots TF2 quits when one loads. The
+image sets `tf_mvm_min_players_to_start 1`, so a single player can ready up
+and start a wave.
 
 ## Configuration
 

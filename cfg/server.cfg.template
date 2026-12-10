@@ -21,6 +21,11 @@ sv_maxcmdrate 66
 // which players see as choke when many players are in view.
 net_splitpacket_maxrate 1048576
 
+// Mann vs. Machine. On a dedicated server TF2 offers the ready button only
+// once this many players are connected (3 by default), so one or two players
+// could never start a wave.
+tf_mvm_min_players_to_start 1
+
 // Download URL
 sv_downloadurl "${DOWNLOAD_URL}"
 sv_allowdownload 1
