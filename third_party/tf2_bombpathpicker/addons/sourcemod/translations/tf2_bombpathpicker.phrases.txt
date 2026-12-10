@@ -1,0 +1,31 @@
+"Phrases"
+{
+	"Menu Title"
+	{
+		"en" "Pick a Bomb Path to force!"
+	}
+
+	"Menu Select Path"
+	{
+		"#format" "{1:s},{2:s},{3:s}"
+		"en" "{3}[BPP] Changing to picked bomb path: {1}\"{2}\"."
+	}
+
+	"Menu No Paths"
+	{
+		"#format" "{1:s}"
+		"en" "{1}This map has no paths setup! You need to edit the \"data/tf2_bombpathpicker.cfg\" file."
+	}
+
+	"Deny Select Path"
+	{
+		"#format" "{1:s}"
+		"en" "{1}Bomb paths can't be changed mid-wave."
+	}
+
+	"Not MvM"
+	{
+		"#format" "{1:s}"
+		"en" "{1}Hey, its not MvM! Sod off!"
+	}
+}

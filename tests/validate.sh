@@ -26,6 +26,10 @@ required_files=(
   cfg/summon_reset.cfg
   plugins/autoreload.smx
   sourcemod/configs/summon_owner_commands.cfg
+  third_party/tf2_bombpathpicker/addons/sourcemod/scripting/tf2_bombpathpicker.sp
+  third_party/tf2_bombpathpicker/addons/sourcemod/data/tf2_bombpathpicker.cfg
+  third_party/tf2_bombpathpicker/addons/sourcemod/translations/tf2_bombpathpicker.phrases.txt
+  third_party/tf2_bombpathpicker/cfg/sourcemod/tf2_bombpathpicker.cfg
   tests/entrypoint.sh
 )
 
@@ -39,6 +43,21 @@ done
 printf '%s  %s\n' \
   0e34864d17cdaa615b6cde3a45fec858aaa4d816c1072666045f7f5b774a83ed plugins/autoreload.smx \
   | sha256sum -c -
+
+# THIRD_PARTY_NOTICES.md says the Bomb Path Picker 2.2 files are unmodified.
+# The image compiles the plugin from this source, so no .smx is checked in.
+bpp_dir=third_party/tf2_bombpathpicker
+printf '%s  %s\n' \
+  1f4e67b2568dcb5c2666848b8ece72a34409f8a7148f8d35e87b977dcbedac3d "${bpp_dir}/addons/sourcemod/scripting/tf2_bombpathpicker.sp" \
+  b0289b80424adc83ccecfb235d50e361e93ba0febd33c60e7289ddff0f91e541 "${bpp_dir}/addons/sourcemod/data/tf2_bombpathpicker.cfg" \
+  0aec45ed0859888c7577fe054a1fd0a94ff76397a31bc52890d7ce070732ba64 "${bpp_dir}/addons/sourcemod/translations/tf2_bombpathpicker.phrases.txt" \
+  699fe5eaf31a2521c3e53f7ac1f6f607464b1f315c8500eaf875ee4d2e7b30ca "${bpp_dir}/addons/sourcemod/translations/chi/tf2_bombpathpicker.phrases.txt" \
+  6f850b3d9f758804714d373e683d0ef8639c39472f0125fa5ab63bbf9d3761c3 "${bpp_dir}/addons/sourcemod/translations/fr/tf2_bombpathpicker.phrases.txt" \
+  653817729e15f7452bbaac4607733cfa5cddee2222d4c912d448042000ea0a41 "${bpp_dir}/addons/sourcemod/translations/zho/tf2_bombpathpicker.phrases.txt" \
+  1de963a558ae2f739c1d5f02cd2654261c19338f9fc5f6c680185b1104a6d042 "${bpp_dir}/cfg/sourcemod/tf2_bombpathpicker.cfg" \
+  | sha256sum -c --quiet -
+test "$(find "${bpp_dir}" -type f | wc -l)" -eq 7
+test ! -e plugins/tf2_bombpathpicker.smx
 
 # The third-party notices name the exact version or commit of every pinned
 # upstream download. Includes used only while compiling are not distributed.

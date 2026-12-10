@@ -1,0 +1,35 @@
+"Phrases"
+{
+	////////////////
+	// MIKObscura //
+	////////////////
+
+	"Menu Title"
+	{
+		"fr" "Choisis une route à forcer!"
+	}
+
+	"Menu Select Path"
+	{
+		"#format" "{1:s},{2:s},{3:s}"
+		"fr" "{3}Changement vers la route: {1}\"{2}\"."
+	}
+
+	"Menu No Paths"
+	{
+		"#format" "{1:s}"
+		"fr" "{1}Cette map n'a pas de routes configurées! Édite le fichier \"data/tf2_bombpathpicker.cfg\" ."
+	}
+
+	"Deny Select Path"
+	{
+		"#format" "{1:s}"
+		"fr" "{1}Les routes ne peuvent pas être modifiées pendant une vague."
+	}
+
+	"Not MvM"
+	{
+		"#format" "{1:s}"
+		"fr" "{1}Hey, ce n'est pas MvM! Dégage!"
+	}
+}

@@ -1,0 +1,31 @@
+"Phrases"
+{
+	"Menu Title"
+	{
+		"zho" "選個炸彈路徑來強迫它！"
+	}
+
+	"Menu Select Path"
+	{
+		"#format" "{1:s},{2:s},{3:s}"
+		"zho" "{3}[BPP] 正改去被選的炸彈路經： {1}“{2}”。"
+	}
+
+	"Menu No Paths"
+	{
+		"#format" "{1:s}"
+		"zho" "{1}這地圖沒有炸彈路徑設置！你必須編輯 “data/tf2_bombpathpicker.cfg” 文件。"
+	}
+
+	"Deny Select Path"
+	{
+		"#format" "{1:s}"
+		"zho" "{1}炸彈路徑不可在波中更改。"
+	}
+
+	"Not MvM"
+	{
+		"#format" "{1:s}"
+		"zho" "{1}喂，不是MvM啦！滾開！"
+	}
+}

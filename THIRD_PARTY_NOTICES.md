@@ -318,6 +318,17 @@ terms in `/usr/share/doc/<package>/copyright`.
 - License: none published
 - Source: https://forums.alliedmods.net/showthread.php?t=322045
 
+### Bomb Path Picker
+
+- Version: 2.2
+- Author: Orinuse
+- License: GPL-3.0-or-later (`licenses/GPL-3.0.txt`)
+- Source: https://forums.alliedmods.net/showthread.php?p=2788098. The
+  release's plugin source, map path data, translations, and default config are
+  kept unmodified in `third_party/tf2_bombpathpicker/` of the tf2-summon
+  repository, and the image compiles the plugin from that source. The source
+  is also installed in `tf/addons/sourcemod/scripting/`.
+
 ## sigsegv variant
 
 The `i386-sigsegv` image adds this extension to the `i386` image. Other images

@@ -177,6 +177,11 @@ fi
   test -f /home/tf2/server/tf/addons/sourcemod/plugins/mge_config_downloader.smx
   test -f /home/tf2/server/tf/addons/sourcemod/plugins/mge_logs.smx
   test -f /home/tf2/server/tf/addons/sourcemod/translations/mge_logs.phrases.txt
+  test -f /home/tf2/server/tf/addons/sourcemod/plugins/tf2_bombpathpicker.smx
+  test -f /home/tf2/server/tf/addons/sourcemod/scripting/tf2_bombpathpicker.sp
+  test -f /home/tf2/server/tf/addons/sourcemod/data/tf2_bombpathpicker.cfg
+  test -f /home/tf2/server/tf/addons/sourcemod/translations/tf2_bombpathpicker.phrases.txt
+  test -f /home/tf2/server/tf/cfg/sourcemod/tf2_bombpathpicker.cfg
   test -f /home/tf2/server/tf/addons/sourcemod/plugins/disabled/nextmap.smx
   test -f /home/tf2/server/tf/addons/sourcemod/plugins/disabled/config_checker.smx
   test -f /home/tf2/server/tf/addons/sourcemod/plugins/disabled/rglupdater.smx
@@ -298,6 +303,10 @@ grep -Fq 'MGE Config Auto-Downloader' <<<"${plugin_output}"
 grep -Fq '"MGE Logs" (0.6-summon4)' <<<"${plugin_output}"
 grep -Fq '"mge_logs_enabled" = "1"' <<<"$("${rcon[@]}" 'mge_logs_enabled')"
 grep -Fq '"mge_logs_upload" = "1"' <<<"$("${rcon[@]}" 'mge_logs_upload')"
+# Bomb Path Picker is compiled from the release in third_party/. Its menu is
+# for Mann vs. Machine only, and the contract server runs cp_badlands.
+grep -Fq '"[TF2] Bomb Path Picker" (2.2)' <<<"${plugin_output}"
+grep -Fq 'its not MvM' <<<"$("${rcon[@]}" 'sm_bpp')"
 # StAC's bundled native dependencies are only available on 32-bit servers.
 if [ "${server_arch}" = i386 ]; then
   grep -Eq '^ *[0-9]+ "[^"]*StAC' <<<"${plugin_output}"
@@ -393,6 +402,10 @@ gateway_refuses 'maps cp_ badlands' invalid_arguments
 gateway_ok 'mp_timelimit'
 gateway_ok 'say Contract test'
 gateway_ok 'kickid STEAM_0:1:12345'
+# Owners may let players pick the bomb path during a Mann vs. Machine wave.
+gateway_ok 'tf2_bpp_allow_midwave 1'
+grep -Fq '"tf2_bpp_allow_midwave" = "1"' <<<"$("${rcon[@]}" tf2_bpp_allow_midwave)"
+"${rcon[@]}" 'tf2_bpp_allow_midwave 0' >/dev/null
 gateway_refuses 'rcon_password changed' command_not_allowed
 gateway_refuses 'sm plugins list' command_not_allowed
 gateway_refuses 'exec server' unknown_config
@@ -547,6 +560,11 @@ fi
   test -f /home/tf2/server/tf/cfg/sourcemod/sm_autoreload.cfg
   test ! -e /home/tf2/server/tf/cfg/sm_autoreload.cfg
   test -f /home/tf2/server/tf/cfg/sourcemod/mgemod_config_downloader.cfg
+  test ! -e /home/tf2/server/tf/cfg/tf2_bombpathpicker.cfg
+  if grep -Fq "tf2_bombpathpicker" /home/tf2/server/tf/addons/sourcemod/logs/errors_*.log 2>/dev/null; then
+    echo "Bomb Path Picker reported an error" >&2
+    exit 1
+  fi
   # The first map start must already see sync off.
   if grep -Fq "Syncing MGE config" /home/tf2/server/tf/addons/sourcemod/logs/L*.log; then
     echo "MGE Config Downloader synced a config from GitHub" >&2

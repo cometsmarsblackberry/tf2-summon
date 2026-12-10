@@ -1,0 +1,31 @@
+"Phrases"
+{
+	"Menu Title"
+	{
+		"chi" "选个炸弹路径来强迫它！"
+	}
+
+	"Menu Select Path"
+	{
+		"#format" "{1:s},{2:s},{3:s}"
+		"chi" "{3}[BPP] 正改去被选的炸弹路经： {1}“{2}”。"
+	}
+
+	"Menu No Paths"
+	{
+		"#format" "{1:s}"
+		"chi" "{1}这地图没有炸弹路径设置！你必须编辑 “data/tf2_bombpathpicker.cfg” 文件。"
+	}
+
+	"Deny Select Path"
+	{
+		"#format" "{1:s}"
+		"chi" "{1}炸弹路径不可在波中更改。"
+	}
+
+	"Not MvM"
+	{
+		"#format" "{1:s}"
+		"chi" "{1}喂，不是MvM啦！滚开！"
+	}
+}

@@ -14,8 +14,8 @@ RUN tar -xzf /tmp/mge-logs.tar.gz --strip-components=1
 
 # Compile the Summon and Map Downloader plugins from the summon repository's
 # plugin sources (the summon-plugin build context, pinned in docker-bake.hcl),
-# and MGE Logs from the source above, with the SourceMod compiler and
-# includes installed in the image.
+# MGE Logs from the source above, and Bomb Path Picker from third_party/, with
+# the SourceMod compiler and includes installed in the image.
 FROM tf2-summon-competitive-assets AS summon-plugins
 
 USER root
@@ -32,6 +32,7 @@ ADD --checksum=sha256:${DEMOSTF_INC_CHECKSUM} https://codeberg.org/demostf/plugi
 
 COPY --from=summon-plugin scripting/ scripting/
 COPY --from=mge-logs-source /mge-logs/scripting/ mge-logs/scripting/
+COPY third_party/tf2_bombpathpicker/addons/sourcemod/scripting/ tf2_bombpathpicker/scripting/
 
 # Without summon.inc, mapdownloader.sp silently compiles in standalone mode and
 # ignores the reservation owner's map change requests. MGE Logs is compiled with
@@ -52,7 +53,11 @@ RUN set -Eeuo pipefail; \
       -i"${SERVER_DIR}/tf/addons/sourcemod/scripting/include" \
       -imge-logs/scripting/include \
       -oplugins/mge_logs.smx \
-      mge-logs/scripting/mge_logs.sp
+      mge-logs/scripting/mge_logs.sp; \
+    "${SERVER_DIR}/tf/addons/sourcemod/scripting/spcomp" \
+      -i"${SERVER_DIR}/tf/addons/sourcemod/scripting/include" \
+      -oplugins/tf2_bombpathpicker.smx \
+      tf2_bombpathpicker/scripting/tf2_bombpathpicker.sp
 
 
 FROM tf2-summon-competitive-assets
@@ -81,6 +86,12 @@ COPY --from=mge-logs-source --chown=tf2 /mge-logs/scripting/include/mge_logs.inc
 COPY --chown=tf2 plugins/ ${SERVER_DIR}/tf/addons/sourcemod/plugins/
 COPY --chown=tf2 sourcemod/configs/ ${SERVER_DIR}/tf/addons/sourcemod/configs/
 COPY cfg/ ${SERVER_DIR}/tf/cfg/
+
+# Bomb Path Picker lets players choose the robots' bomb path between Mann vs.
+# Machine waves with !bpp. Its source, map path data, translations, and default
+# config are release 2.2, unmodified.
+COPY --chown=tf2 third_party/tf2_bombpathpicker/addons/sourcemod/ ${SERVER_DIR}/tf/addons/sourcemod/
+COPY third_party/tf2_bombpathpicker/cfg/ ${SERVER_DIR}/tf/cfg/
 
 # License texts, third-party notices, and source locations for the bundled
 # software.

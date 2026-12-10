@@ -3,3 +3,6 @@ cfg/*.cfg -whitespace
 cfg/**/*.cfg -whitespace
 # Upstream license texts are kept verbatim.
 licenses/*.txt -whitespace
+# Vendored third-party sources are kept byte-for-byte as released, including
+# their CRLF line endings.
+third_party/** -text -whitespace
