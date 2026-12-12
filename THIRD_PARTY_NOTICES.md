@@ -180,10 +180,10 @@ terms in `/usr/share/doc/<package>/copyright`.
 
 ### SOAP TF2DM
 
-- Version: v4.4.9
+- Version: v4.5.0
 - Authors: Icewind, MikeJS, Lange, and Tondark; maintained by sappho.io
 - License: none published
-- Source: https://github.com/sapphonie/SOAP-TF2DM/tree/v4.4.9; also installed
+- Source: https://github.com/sapphonie/SOAP-TF2DM/tree/v4.5.0; also installed
   in `tf/addons/sourcemod/scripting/`
 
 ### MGEMod
@@ -203,10 +203,10 @@ terms in `/usr/share/doc/<package>/copyright`.
 
 ### F2's SourceMod Plugins
 
-- Version: 20260717-1784284363049
+- Version: 20261204-1796383248795
 - Author: F2
 - License: none published
-- Source: https://github.com/F2/F2s-sourcemod-plugins/tree/20260717-1784284363049
+- Source: https://github.com/F2/F2s-sourcemod-plugins/tree/20261204-1796383248795
 - Installed plugins: afk, fixstvslot, logstf, medicstats, pause, recordstv,
   restorescore, and supstats2
 

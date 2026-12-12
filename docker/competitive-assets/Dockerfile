@@ -18,9 +18,9 @@ RUN mkdir -p "${PLUGIN_INSTALL_DIR}"
 # The Summon plugin enables SOAP when a competitive config is loaded. Outside
 # tournament mode no one readies up, so SOAP would never unload.
 ARG SOAP_DM_FILE_NAME=soap.zip
-ARG SOAP_DM_VERSION=4.4.9
+ARG SOAP_DM_VERSION=4.5.0
 ARG SOAP_DM_URL=https://github.com/sapphonie/SOAP-TF2DM/releases/download/v${SOAP_DM_VERSION}/${SOAP_DM_FILE_NAME}
-ARG SOAP_DM_CHECKSUM=aee4474a3528087241bcd4d61b1a99feaf2fb0a942b41f7ca0c887eef61a624e
+ARG SOAP_DM_CHECKSUM=920c9e38b29229dcab9da185787498490bb1d762fe3c4fcb2b17a6e068859e74
 ADD --checksum=sha256:${SOAP_DM_CHECKSUM} ${SOAP_DM_URL} .
 RUN unzip -q "${SOAP_DM_FILE_NAME}" -d "${PLUGIN_INSTALL_DIR}/" \
   && mkdir -p "${PLUGIN_INSTALL_DIR}/addons/sourcemod/plugins/disabled" \
@@ -49,9 +49,9 @@ RUN unzip -q "${MGE_CONFIG_DOWNLOADER_FILE_NAME}" \
 
 # F2's SourceMod Plugins
 ARG F2_SOURCEMOD_PLUGINS_FILE_NAME=f2-sourcemod-plugins.zip
-ARG F2_SOURCEMOD_PLUGINS_VERSION=20260717-1784284363049
+ARG F2_SOURCEMOD_PLUGINS_VERSION=20261204-1796383248795
 ARG F2_SOURCEMOD_PLUGINS_URL=https://github.com/F2/F2s-sourcemod-plugins/releases/download/${F2_SOURCEMOD_PLUGINS_VERSION}/${F2_SOURCEMOD_PLUGINS_FILE_NAME}
-ARG F2_SOURCEMOD_PLUGINS_CHECKSUM=246b2522ee5b7467e247a621ff1fa4c53f735657ddc2f9a67747959de1ae59bd
+ARG F2_SOURCEMOD_PLUGINS_CHECKSUM=cb7693d185fe6cc2cadc1a67d83f335224b94cd568532d9522fa81f83d5fb37e
 ADD --checksum=sha256:${F2_SOURCEMOD_PLUGINS_CHECKSUM} ${F2_SOURCEMOD_PLUGINS_URL} .
 # The Summon plugin holds map changes for SourceTV viewers itself, so Wait For
 # STV is not installed.
