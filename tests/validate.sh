@@ -22,6 +22,7 @@ required_files=(
   docker/sigsegv/Dockerfile
   docker/sigsegv/sigsegv_convars.cfg
   cfg/kotf.cfg
+  cfg/mge_unrestricted.cfg
   cfg/server.cfg.template
   cfg/summon_reset.cfg
   plugins/autoreload.smx
@@ -43,6 +44,11 @@ done
 printf '%s  %s\n' \
   0e34864d17cdaa615b6cde3a45fec858aaa4d816c1072666045f7f5b774a83ed plugins/autoreload.smx \
   | sha256sum -c -
+
+# The unrestricted MGE config runs itself again after a map change, and
+# leaves tournament mode off so that no item whitelist or class limit applies.
+grep -Fqx 'servercfgfile mge_unrestricted' cfg/mge_unrestricted.cfg
+grep -Fqx 'mp_tournament 0' cfg/mge_unrestricted.cfg
 
 # THIRD_PARTY_NOTICES.md says the Bomb Path Picker 2.2 files are unmodified.
 # The image compiles the plugin from this source, so no .smx is checked in.
