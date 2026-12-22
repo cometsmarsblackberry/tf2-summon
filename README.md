@@ -21,6 +21,11 @@ CI checks hourly for a new TF2 server version and also rebuilds once a day. It
 publishes a new `nightly` only after the contract tests pass. Running
 containers are not updated: pull the image and recreate them.
 
+The TF2 server files and steamcmd are layers of their own with fixed
+timestamps, so they keep their digests across rebuilds until Valve changes
+them. A host that already has them downloads only the smaller layers that
+changed.
+
 ## Run
 
 Summon starts the image automatically. To launch it by hand:

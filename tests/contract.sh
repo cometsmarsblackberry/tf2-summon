@@ -128,6 +128,13 @@ fi
   test "$(od -An -t u1 -j 4 -N 1 "${EXPECTED_SERVER_BINARY}" | tr -d " ")" = "${EXPECTED_ELF_CLASS}"
   test -e /home/tf2/.steam/sdk64/steamclient.so
   test -d /home/tf2/server/tf
+  # The downloaded server files and steamcmd keep a fixed timestamp and the app
+  # manifest no install time, so their layers are the same in every build until
+  # Valve changes them.
+  test "$(stat -c %Y "${EXPECTED_SERVER_BINARY}")" = 0
+  test "$(stat -c %Y /home/tf2/server/tf/steam.inf)" = 0
+  test "$(stat -c %Y /home/tf2/.steam/sdk64/steamclient.so)" = 0
+  grep -Eq "^[[:space:]]*\"LastUpdated\"[[:space:]]+\"0\"" /home/tf2/server/steamapps/appmanifest_232250.acf
   installed_tf2_server_version="$(
     sed -n "s/^ServerVersion=//p" /home/tf2/server/tf/steam.inf | tr -d "\r"
   )"
