@@ -248,18 +248,8 @@ jobs:
           I386_IMAGE_TAGS: ${{ steps.meta_i386.outputs.tags }}
           AMD64_IMAGE_TAGS: ${{ steps.meta_amd64.outputs.tags }}
         run: |
-          publish_tags() {
-            local source_image="$1"
-            local image_tags="$2"
-            while IFS= read -r tag; do
-              test -n "${tag}" || continue
-              docker tag "${source_image}" "${tag}"
-              docker push "${tag}"
-            done <<<"${image_tags}"
-          }
-
-          publish_tags tf2-summon:test "${I386_IMAGE_TAGS}"
-          publish_tags tf2-summon:amd64-test "${AMD64_IMAGE_TAGS}"
+          .github/scripts/push-tags.sh tf2-summon:test <<<"${I386_IMAGE_TAGS}"
+          .github/scripts/push-tags.sh tf2-summon:amd64-test <<<"${AMD64_IMAGE_TAGS}"
 
       # The sigsegv variant follows the published main images, so an extension
       # broken by a TF2 update cannot hold them back.
@@ -297,9 +287,4 @@ jobs:
         if: github.event_name != 'pull_request'
         env:
           SIGSEGV_IMAGE_TAGS: ${{ steps.meta_sigsegv.outputs.tags }}
-        run: |
-          while IFS= read -r tag; do
-            test -n "${tag}" || continue
-            docker tag tf2-summon:sigsegv-test "${tag}"
-            docker push "${tag}"
-          done <<<"${SIGSEGV_IMAGE_TAGS}"
+        run: .github/scripts/push-tags.sh tf2-summon:sigsegv-test <<<"${SIGSEGV_IMAGE_TAGS}"

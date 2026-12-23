@@ -154,12 +154,12 @@ done
 
 bash -n docker/base/entrypoint.sh docker/base/healthcheck.sh \
   docker/base/install_tf2.sh tests/validate.sh tests/contract.sh \
-  tests/entrypoint.sh
+  tests/entrypoint.sh .github/scripts/push-tags.sh
 
 if command -v shellcheck >/dev/null 2>&1; then
   shellcheck docker/base/entrypoint.sh docker/base/healthcheck.sh \
     docker/base/install_tf2.sh tests/validate.sh tests/contract.sh \
-    tests/entrypoint.sh
+    tests/entrypoint.sh .github/scripts/push-tags.sh
 fi
 
 tests/entrypoint.sh
