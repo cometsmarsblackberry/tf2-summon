@@ -356,13 +356,15 @@ main() {
   # instead, it starts only after a level change, which fixstvslot then forces
   # on every boot. SourceTV reads tv_maxclients only when it starts, so the
   # limit from server.cfg is set here as well.
+  #
+  # Do not pass -autoupdate. Once a newer TF2 version is out, it makes SRCDS
+  # quit at the next map change instead of loading the map.
   faketty "${SERVER_DIR}/${SRCDS_EXEC}" \
     -game tf \
     -secured \
     "${fake_ip_args[@]}" \
     -steam_dir "${HOME}/.steam/steamcmd" \
     -steamcmd_script "${HOME}/tf2.txt" \
-    -autoupdate \
     "${steam_account_args[@]}" \
     -ip "${IP}" \
     -port "${PORT}" \
