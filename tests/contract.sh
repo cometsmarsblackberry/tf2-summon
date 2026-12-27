@@ -413,6 +413,21 @@ gateway_ok 'kickid STEAM_0:1:12345'
 gateway_ok 'tf2_bpp_allow_midwave 1'
 grep -Fq '"tf2_bpp_allow_midwave" = "1"' <<<"$("${rcon[@]}" tf2_bpp_allow_midwave)"
 "${rcon[@]}" 'tf2_bpp_allow_midwave 0' >/dev/null
+# They may also change how many players can defend, up to the 10 that fit.
+gateway_ok 'tf_mvm_defenders_team_size 10'
+grep -Fq '"tf_mvm_defenders_team_size" = "10"' \
+  <<<"$("${rcon[@]}" tf_mvm_defenders_team_size)"
+gateway_ok 'tf_mvm_defenders_team_size'
+for size in 0 11 6.5 '"6 7"' '6 7'; do
+  gateway_refuses "tf_mvm_defenders_team_size ${size}" invalid_arguments
+done
+"${rcon[@]}" 'tf_mvm_defenders_team_size 6' >/dev/null
+# Summon's wave, cash, and mission commands need a Mann vs. Machine map, and
+# this test has none.
+for command in 'sm_wave 1' sm_wave_start sm_wave_restart 'sm_addcash 100' \
+  sm_collect_cash sm_panic sm_kill_tank sm_mission; do
+  grep -Fq 'only works on Mann vs. Machine maps' <<<"$("${rcon[@]}" "${command}")"
+done
 gateway_refuses 'rcon_password changed' command_not_allowed
 gateway_refuses 'sm plugins list' command_not_allowed
 gateway_refuses 'exec server' unknown_config
@@ -495,7 +510,7 @@ fi
 "${rcon[@]}" 'sm_config etf2l_6v6_5cp' >/dev/null
 # summon_reset also restores settings that owners can change and no league
 # config sets.
-"${rcon[@]}" 'sv_friction 2; tf_bot_difficulty 3' >/dev/null
+"${rcon[@]}" 'sv_friction 2; tf_bot_difficulty 3; tf_mvm_defenders_team_size 8' >/dev/null
 # Summon removes bots on a reset, including one outside the quota, which the
 # config's tf_bot_quota 0 leaves. SourceTV is a bot too and must stay.
 "${rcon[@]}" 'tf_bot_add 1 soldier red easy ContractBot noquota' >/dev/null
@@ -513,6 +528,8 @@ if grep -Fqi 'SOAP' <<<"$("${rcon[@]}" 'sm plugins list')"; then
   exit 1
 fi
 grep -Fq '"sv_friction" = "4"' <<<"$("${rcon[@]}" sv_friction)"
+grep -Fq '"tf_mvm_defenders_team_size" = "6"' \
+  <<<"$("${rcon[@]}" tf_mvm_defenders_team_size)"
 grep -Fq '"tf_bot_difficulty" = "1"' <<<"$("${rcon[@]}" tf_bot_difficulty)"
 deadline=$((SECONDS + 30))
 while grep -Fq '"ContractBot"' <<<"$("${rcon[@]}" status)"; do

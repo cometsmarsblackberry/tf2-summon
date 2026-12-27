@@ -10,7 +10,7 @@ variable "TF2_SERVER_VERSION" {
 # local checkout (for example ../summon/tf2-reservation-plugin) to build an image
 # with unpublished plugin changes.
 variable "SUMMON_PLUGIN_SOURCE" {
-  default = "https://github.com/cometsmarsblackberry/summon.git#1f4026a6101ba5c39b63509c852b27831b38665d:tf2-reservation-plugin"
+  default = "https://github.com/cometsmarsblackberry/summon.git#3418d83795d6e8d7e42fd2e779fce2edf4cd2f8c:tf2-reservation-plugin"
 }
 
 target "docker-metadata-action" {}
