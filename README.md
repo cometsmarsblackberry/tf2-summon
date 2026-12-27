@@ -51,9 +51,9 @@ maps pass `+maxplayers 32`: with fewer slots TF2 quits when one loads. The
 image sets `tf_mvm_min_players_to_start 1`, so a single player can ready up
 and start a wave. Between waves, players can type `!bpp` to choose the robots'
 bomb path on the official MvM maps and many community ones (Bomb Path Picker).
-Admins with RCON can also change waves (`sm_wave`), give cash (`sm_addcash`),
-and change missions (`sm_mission`), among others; the Summon plugin's README
-lists them all.
+Admins with RCON can also change waves (`sm_wave`), give or take cash
+(`sm_addcash`, `sm_removecash`), and change missions (`sm_mission`), among
+others; the Summon plugin's README lists them all.
 
 ## Configuration
 

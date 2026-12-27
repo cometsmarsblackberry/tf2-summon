@@ -425,7 +425,7 @@ done
 # Summon's wave, cash, and mission commands need a Mann vs. Machine map, and
 # this test has none.
 for command in 'sm_wave 1' sm_wave_start sm_wave_restart 'sm_addcash 100' \
-  sm_collect_cash sm_panic sm_kill_tank sm_mission; do
+  'sm_removecash 100' sm_collect_cash sm_panic sm_kill_tank sm_mission; do
   grep -Fq 'only works on Mann vs. Machine maps' <<<"$("${rcon[@]}" "${command}")"
 done
 gateway_refuses 'rcon_password changed' command_not_allowed
