@@ -317,6 +317,10 @@ grep -Fq 'its not MvM' <<<"$("${rcon[@]}" 'sm_bpp')"
 # StAC's bundled native dependencies are only available on 32-bit servers.
 if [ "${server_arch}" = i386 ]; then
   grep -Eq '^ *[0-9]+ "[^"]*StAC' <<<"${plugin_output}"
+  # The statistical aim checks only log. The other checks still ban.
+  grep -Fq '"stac_max_aimsnap_detections" = "0"' <<<"$("${rcon[@]}" 'stac_max_aimsnap_detections')"
+  grep -Fq '"stac_max_psilent_detections" = "0"' <<<"$("${rcon[@]}" 'stac_max_psilent_detections')"
+  grep -Fq '"stac_max_fakeang_detections" = "5"' <<<"$("${rcon[@]}" 'stac_max_fakeang_detections')"
 fi
 # The MGE configs load their whitelist with sm_whitelist_id.
 grep -Fq 'whitelist.tf downloader' <<<"${plugin_output}"
@@ -568,6 +572,8 @@ grep -Fq '"mp_chattime" = "11"' <<<"$("${rcon[@]}" mp_chattime)"
 if [ "${server_arch}" = i386 ]; then
   stac_output="$("${rcon[@]}" 'sm plugins list')"
   grep -Eq '^ *[0-9]+ "[^"]*StAC' <<<"${stac_output}"
+  grep -Fq '"stac_max_aimsnap_detections" = "0"' <<<"$("${rcon[@]}" 'stac_max_aimsnap_detections')"
+  grep -Fq '"stac_max_psilent_detections" = "0"' <<<"$("${rcon[@]}" 'stac_max_psilent_detections')"
 fi
 
 # The quoted script expands variables inside the container, not in this shell.
