@@ -308,6 +308,12 @@ Commands for the reservation owner
   !restart - restart the match
   !cmd <command> - run a server command
   !end - end the reservation early
+
+Also for the owner, on Mann vs. Machine maps
+  !wave <number> - change the wave
+  !mission <name> - change the mission
+  !addcash <amount> - give RED cash
+  !panic - destroy all robots and tanks
 ${uploads:+
 $uploads
 }
